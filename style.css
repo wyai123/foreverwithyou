@@ -1,0 +1,312 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    position:relative;
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ffd6e7,#ffc2dc,#ffe0f0,#ffc9e2);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* =========================
+   Main Card
+========================= */
+
+.container{
+    position:relative;
+    width:90%;
+    max-width:500px;
+    background:rgba(255,255,255,.25);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    animation:fade .8s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h4{
+    color:#ff4f8b;
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+h1{
+    color:#ff2f73;
+    font-size:2.2rem;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    color:#555;
+    margin-bottom:35px;
+    line-height:1.6;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.buttons{
+    position:relative;
+    width:100%;
+    height:260px;
+}
+
+button{
+    border:none;
+    padding:14px 35px;
+    font-size:18px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yesBtn{
+    background:#ff4f8b;
+    color:white;
+    position:absolute;
+    left:50%;
+    top:0;
+    transform:translateX(-50%);
+    z-index:2;
+}
+
+#yesBtn:hover{
+    box-shadow:0 0 20px rgba(255,79,139,.5);
+}
+
+#noBtn{
+    background:white;
+    color:#ff4f8b;
+    position:absolute;
+    left:50%;
+    top:80px;
+    transform:translateX(-50%);
+    z-index:1;
+}
+
+#message{
+    margin-top:40px;
+    min-height:30px;
+    color:#ff2f73;
+    font-weight:bold;
+}
+
+/* =========================
+   Hidden
+========================= */
+
+.hidden{
+    display:none !important;
+}
+
+/* =========================
+   Celebration
+========================= */
+
+#celebration{
+    position:fixed;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(#ffd6e7,#fff0f7);
+    z-index:9000;
+}
+
+#celebration h1{
+    font-size:4rem;
+    animation:pop .7s infinite alternate;
+}
+
+@keyframes pop{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+
+/* =========================
+   Hearts Container
+========================= */
+
+.hearts{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:20000;
+}
+
+/* =========================
+   Balloon Screen
+========================= */
+
+#balloonScreen{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    background:linear-gradient(#ffd6e7,#fff0f7);
+    overflow:hidden;
+    z-index:9999;
+}
+
+#balloonScreen.hidden{
+    display:none !important;
+}
+
+#balloonScreen .balloon{
+    font-size:320px;
+    animation:balloonRise 3s ease forwards;
+}
+
+@keyframes balloonRise{
+
+    0%{
+        transform:translateY(180px);
+    }
+
+    80%{
+        transform:translateY(-70vh);
+    }
+
+    100%{
+        transform:translateY(-70vh) scale(2);
+        opacity:0;
+    }
+
+}
+
+/* =========================
+   Proposal Card
+========================= */
+
+#proposalCard{
+    position:fixed;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(#ffd6e7,#fff0f7);
+    z-index:10000;
+}
+
+#proposalCard.hidden{
+    display:none !important;
+}
+
+#proposalCard img{
+    width:280px;
+    border-radius:20px;
+    margin:20px 0;
+}
+
+#proposalCard button{
+    margin-top:20px;
+    background:#ff4f8b;
+    color:white;
+}
+
+/* =========================
+   Love Page
+========================= */
+
+#lovePage{
+    position:fixed;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(#ffd6e7,#fff0f7);
+    padding:30px;
+    z-index:11000;
+}
+
+#lovePage.hidden{
+    display:none !important;
+}
+
+#lovePage img{
+    width:280px;
+    border-radius:20px;
+    margin:25px 0;
+}
+
+#lovePage h4{
+    color:#ff4f8b;
+    letter-spacing:3px;
+}
+
+#lovePage p{
+    max-width:550px;
+    line-height:1.8;
+    color:#555;
+}
+
+/* =========================
+   Falling Emojis
+========================= */
+
+.fallHeart{
+    position:fixed;
+    top:-60px;
+    pointer-events:none;
+    user-select:none;
+    will-change:transform,opacity;
+    animation:fallDown linear forwards;
+}
+
+@keyframes fallDown{
+
+    0%{
+        transform:translateY(-60px) rotate(0deg);
+        opacity:1;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    80%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+
+}
